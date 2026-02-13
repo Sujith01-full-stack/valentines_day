@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Surprise 2026 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- html2canvas -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #0b3ef7, #de083a);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: rgb(21, 4, 4);
+}
+
+/* ===== STATUS WRAPPER (WhatsApp 9:16) ===== */
+#statusWrapper {
+  width: 1080px;
+  height: 1920px;
+  background: linear-gradient(135deg, #4410ef, #e804ec);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: rgb(240, 226, 17);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-radius: 22px;
+  padding: 30px 22px;
+  width: 350px;
+  box-shadow: 0 25px 45px rgb(2, 0, 0);
+  text-align: center;
+}
+
+.card-img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgb(0, 0, 0);
+  margin-bottom: 10px;
+}
+
+.upload {
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+input[type="text"] {
+  width: 90%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 25px;
+  border: none;
+  text-align: center;
+}
+
+button {
+  margin-top: 14px;
+  background: rgb(6, 9, 9);
+  color: #ffffff;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.result {
+  margin-top: 18px;
+  display: none;
+}
+
+.love {
+  font-size: 34px;
+}
+
+.download-wrap {
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="love.mp3.mp4" type="audio/mpeg">
+</audio>
+
+<div id="statusWrapper">
+  <div class="card" id="capture">
+
+    <img src="image.jpg" id="couplePhoto" class="card-img" alt="Couple Photo">
+
+    <input
+      type="file"
+      class="upload"
+      accept="image/*"
+      onchange="loadPhoto(event)"
+      title="Upload couple photo"
+    >
+
+    <h1>Valentine’s Day 2026 💕</h1>
+
+    <input type="text" id="yourName" placeholder="Your Name 💙">
+    <input type="text" id="loverName" placeholder="Lover Name ❤️">
+
+    <button onclick="calculateLove()">Show Love 💖</button>
+
+    <div class="result" id="result">
+      <p id="names"></p>
+      <div class="love" id="percentage"></div>
+      <p>💍 Perfect Couple 2026 💍</p>
+
+      <div class="download-wrap">
+        <button onclick="downloadOnlyPhoto()">🖼️ Download Uploaded Photo</button>
+
+        <button onclick="shareToStatus()">📸 Share as WhatsApp Status</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const yourNameEl = document.getElementById("yourName");
+const loverNameEl = document.getElementById("loverName");
+const names = document.getElementById("names");
+const percentage = document.getElementById("percentage");
+const result = document.getElementById("result");
+const bgMusic = document.getElementById("bgMusic");
+const couplePhoto = document.getElementById("couplePhoto");
+
+let photoLoaded = false;
+
+/* upload photo */
+function loadPhoto(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = e => {
+    couplePhoto.onload = () => photoLoaded = true;
+    couplePhoto.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+/* calculate love */
+function calculateLove() {
+  if (!yourNameEl.value || !loverNameEl.value) {
+    alert("Please enter both names ❤️");
+    return;
+  }
+
+  bgMusic.play();
+
+  const percent = Math.floor(Math.random() * 21) + 80;
+  names.innerHTML = `${yourNameEl.value} 💕 ${loverNameEl.value}`;
+  percentage.innerHTML = `💯 ${percent}% Love`;
+  result.style.display = "block";
+}
+
+/* ✅ ONE FINAL DOWNLOAD FUNCTION */
+function downloadOnlyPhoto() {
+  if (!photoLoaded) {
+    alert("Please upload a photo first 🖼️");
+    return;
+  }
+
+  const link = document.createElement("a");
+  link.href = couplePhoto.src;           // 👈 uploaded image src
+  link.download = "uploaded_photo.png"; // file name
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+
+/* WhatsApp Status share */
+async function shareToStatus() {
+  if (!photoLoaded) {
+    alert("Please upload couple photo first 🖼️");
+    return;
+  }
+
+  const canvas = await html2canvas(document.getElementById("statusWrapper"), {
+    scale: 1,
+    useCORS: true,
+    backgroundColor: "#ff6f9f"
+  });
+
+  canvas.toBlob(async blob => {
+    const file = new File([blob], "Perfect_Couple_2026.png", {
+      type: "image/png"
+    });
+
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({
+        files: [file],
+        title: "Valentine Surprise 2026",
+        text: "💖 Valentine Surprise 2026 💖"
+      });
+    } else {
+      alert("Use mobile Chrome / Samsung Browser 📱");
+    }
+  }, "image/png", 1.0);
+}
+</script>
+
+</body>
+</html>
